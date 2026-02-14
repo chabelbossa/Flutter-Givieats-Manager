@@ -1,0 +1,94 @@
+.app-layout {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+}
+
+@media (min-width: 769px) {
+  .app-layout.sidebar-hidden .main-area {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-layout {
+    flex-direction: column;
+    padding-bottom: calc(var(--bottom-nav-height) + var(--safe-area-bottom));
+  }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.fullscreen-notif-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  cursor: pointer;
+}
+.fullscreen-notif-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+.fullscreen-notif-circle {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+.fullscreen-notif-count {
+  font-size: 56px;
+  font-weight: 800;
+  opacity: 0.7;
+}
+.fullscreen-notif-title {
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 8px;
+}
+.fullscreen-notif-type {
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+.fullscreen-notif-sub {
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 24px;
+}
+.fullscreen-notif-link {
+  background: none;
+  border: none;
+  color: white;
+  text-decoration: underline;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: 600;
+}

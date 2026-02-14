@@ -1,0 +1,634 @@
+.onb-page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #1a0a2e;
+}
+
+.onb-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.onb-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+}
+
+.onb-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(112, 12, 191, 0.8) 0%, rgba(60, 5, 110, 0.88) 50%, rgba(30, 5, 60, 0.92) 100%);
+}
+
+.onb-container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 700px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 20px;
+}
+
+.onb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0 16px;
+}
+
+.onb-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.onb-logo-icon {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #700CBF, #9b30ff);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.onb-logo-text {
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+}
+
+.onb-logo-text span {
+  color: #FFAF3B;
+}
+
+.onb-skip-btn {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 90px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.onb-skip-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.onb-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.onb-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+
+.onb-step.active {
+  opacity: 1;
+}
+
+.onb-step-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.onb-step.active .onb-step-dot {
+  background: linear-gradient(135deg, #FFAF3B, #FF9239);
+}
+
+.onb-step.current .onb-step-dot {
+  box-shadow: 0 0 0 3px rgba(255, 175, 59, 0.4);
+}
+
+.onb-step-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 500;
+  display: none;
+}
+
+.onb-step.current .onb-step-label {
+  display: block;
+  color: white;
+}
+
+.onb-card {
+  flex: 1;
+  background: white;
+  border-radius: 24px;
+  padding: 36px 32px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  overflow-y: auto;
+  animation: onbFadeIn 0.4s ease-out;
+}
+
+@keyframes onbFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.onb-welcome-slide {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.onb-slide-icon-wrap {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+}
+
+.onb-slide-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.onb-slide-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0 0 8px;
+  line-height: 1.3;
+}
+
+.onb-slide-subtitle {
+  font-size: 15px;
+  color: #700CBF;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.onb-slide-desc {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.onb-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.onb-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ddd;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.onb-dot.active {
+  width: 28px;
+  border-radius: 5px;
+}
+
+.onb-info-form {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.onb-info-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0 0 6px;
+}
+
+.onb-info-desc {
+  font-size: 13px;
+  color: #888;
+  margin: 0 0 24px;
+}
+
+.onb-field {
+  margin-bottom: 16px;
+}
+
+.onb-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.onb-req {
+  color: #e53935;
+}
+
+.onb-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.onb-input-icon {
+  position: absolute;
+  left: 12px;
+  color: #999;
+}
+
+.onb-input {
+  width: 100%;
+  padding: 11px 14px 11px 38px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 90px;
+  font-size: 14px;
+  color: #333;
+  background: #fafafa;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.onb-input.onb-input-plain {
+  padding-left: 14px;
+}
+
+.onb-input:focus {
+  border-color: #700CBF;
+  box-shadow: 0 0 0 3px rgba(112, 12, 191, 0.08);
+  background: white;
+}
+
+.onb-select-wrap {
+  position: relative;
+}
+
+.onb-select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 90px;
+  font-size: 14px;
+  color: #333;
+  background: #fafafa;
+  appearance: none;
+  outline: none;
+  cursor: pointer;
+}
+
+.onb-select:focus {
+  border-color: #700CBF;
+}
+
+.onb-select-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+  pointer-events: none;
+}
+
+.onb-textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 16px;
+  font-size: 14px;
+  color: #333;
+  background: #fafafa;
+  outline: none;
+  resize: vertical;
+  font-family: inherit;
+  min-height: 70px;
+}
+
+.onb-textarea:focus {
+  border-color: #700CBF;
+}
+
+.onb-form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.onb-horaires-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.onb-horaire-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #fafafa;
+  border-radius: 90px;
+  border: 1px solid #eee;
+  transition: all 0.2s;
+}
+
+.onb-horaire-row.closed {
+  background: #fff5f5;
+  border-color: #ffcdd2;
+}
+
+.onb-horaire-toggle {
+  cursor: pointer;
+}
+
+.onb-toggle {
+  width: 40px;
+  height: 22px;
+  border-radius: 11px;
+  background: #ddd;
+  position: relative;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+
+.onb-toggle.active {
+  background: linear-gradient(135deg, #700CBF, #9b30ff);
+}
+
+.onb-toggle-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: left 0.2s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.onb-toggle.active .onb-toggle-thumb {
+  left: 20px;
+}
+
+.onb-horaire-day {
+  font-weight: 600;
+  font-size: 14px;
+  color: #333;
+  min-width: 80px;
+}
+
+.onb-horaire-row.closed .onb-horaire-day {
+  color: #e53935;
+}
+
+.onb-horaire-times {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.onb-time-select {
+  padding: 6px 10px;
+  border: 1px solid #ddd;
+  border-radius: 90px;
+  font-size: 13px;
+  background: white;
+  color: #333;
+  outline: none;
+}
+
+.onb-time-sep {
+  color: #999;
+  font-size: 13px;
+}
+
+.onb-horaire-closed-badge {
+  margin-left: auto;
+  font-size: 12px;
+  color: #e53935;
+  font-weight: 600;
+  background: #ffebee;
+  padding: 4px 12px;
+  border-radius: 90px;
+}
+
+.onb-services-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.onb-service-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.onb-service-card.active {
+  border-color: #FF9239;
+  background: #fff8f0;
+}
+
+.onb-service-card:hover {
+  border-color: #FF9239;
+}
+
+.onb-service-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.onb-service-text {
+  flex: 1;
+}
+
+.onb-service-text strong {
+  font-size: 14px;
+  color: #333;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.onb-service-text p {
+  font-size: 12px;
+  color: #888;
+  margin: 0;
+}
+
+.onb-service-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.onb-service-check.active {
+  background: linear-gradient(135deg, #FFAF3B, #FF9239);
+  border-color: #FF9239;
+  color: white;
+}
+
+.onb-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.onb-summary-section {
+  padding: 14px 16px;
+  background: #f8f4ff;
+  border-radius: 14px;
+  border: 1px solid #e8d5ff;
+}
+
+.onb-summary-section h4 {
+  font-size: 14px;
+  color: #700CBF;
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.onb-summary-section p {
+  font-size: 13px;
+  color: #555;
+  margin: 2px 0;
+}
+
+.onb-summary-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.onb-summary-tag {
+  background: linear-gradient(135deg, #FFAF3B, #FF9239);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 90px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.onb-confetti-text {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #700CBF;
+  padding: 16px;
+  background: linear-gradient(135deg, #f8f4ff, #fff0e6);
+  border-radius: 14px;
+}
+
+.onb-footer {
+  display: flex;
+  align-items: center;
+  padding: 16px 0;
+  gap: 12px;
+}
+
+.onb-btn {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 90px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+
+.onb-btn-next {
+  background: linear-gradient(135deg, #FFAF3B, #FF9239);
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 146, 57, 0.35);
+}
+
+.onb-btn-next:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(255, 146, 57, 0.45);
+}
+
+.onb-btn-back {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.onb-btn-back:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+@media (max-width: 500px) {
+  .onb-card {
+    padding: 24px 20px;
+    border-radius: 20px;
+  }
+
+  .onb-form-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .onb-horaire-row {
+    flex-wrap: wrap;
+  }
+
+  .onb-step-label {
+    font-size: 11px;
+  }
+}

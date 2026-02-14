@@ -1,0 +1,126 @@
+.driver-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 140px;
+  max-width: 180px;
+  box-shadow: var(--shadow-sm);
+}
+
+.driver-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--accent-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+}
+
+.driver-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.driver-status {
+  font-size: var(--font-caption);
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.driver-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.driver-number {
+  font-size: 11px;
+  font-weight: 600;
+  color: white;
+  background: var(--accent);
+  padding: 3px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.driver-cta {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1.5px solid;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-caption);
+  font-weight: 600;
+  background: transparent;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  -webkit-tap-highlight-color: transparent;
+  text-align: center;
+  white-space: nowrap;
+  min-height: 40px;
+}
+
+.driver-cta:hover {
+  opacity: 0.85;
+}
+
+.driver-cta:active {
+  transform: scale(0.97);
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .driver-card {
+    min-width: 120px;
+    max-width: 160px;
+    padding: 12px 14px;
+  }
+
+  .driver-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .driver-name {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .driver-card {
+    flex-direction: row;
+    max-width: 100%;
+    min-width: unset;
+    padding: 10px 14px;
+  }
+
+  .driver-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .driver-info {
+    flex-direction: row;
+    flex: 1;
+    align-items: center;
+    text-align: left;
+    gap: 8px;
+  }
+
+  .driver-cta {
+    width: auto;
+    padding: 8px 14px;
+    min-height: 44px;
+  }
+}

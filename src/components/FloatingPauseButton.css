@@ -1,0 +1,205 @@
+.floating-pause-wrapper {
+  position: fixed;
+  bottom: 24px;
+  right: 0;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  touch-action: none;
+  user-select: none;
+}
+
+.floating-pause-wrapper.idle {
+  transform: translateX(calc(100% - 48px));
+}
+
+.floating-pause-wrapper.idle:hover {
+  transform: translateX(0);
+}
+
+.floating-pause-wrapper.active-pause {
+  transform: translateX(0);
+  right: 16px;
+}
+
+.floating-pause-wrapper.dragging {
+  transition: none;
+}
+
+.floating-pause-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-body);
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: grab;
+  box-shadow: var(--shadow-md);
+  transition: box-shadow var(--transition-normal), border-color var(--transition-normal);
+  -webkit-tap-highlight-color: transparent;
+  min-height: 48px;
+  white-space: nowrap;
+}
+
+.floating-pause-wrapper.dragging .floating-pause-btn {
+  cursor: grabbing;
+}
+
+.floating-pause-btn:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.floating-pause-btn.paused {
+  border-color: var(--orange);
+}
+
+.floating-pause-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.floating-pause-indicator.active {
+  background: var(--orange);
+}
+
+.floating-pause-indicator.paused {
+  background: var(--grey);
+}
+
+.floating-pause-label {
+  white-space: nowrap;
+}
+
+.floating-pause-popup {
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+  width: 300px;
+  overflow: hidden;
+  animation: fadeInUp 0.2s ease;
+  margin-right: 0;
+}
+
+.pause-popup-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.pause-popup-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pause-popup-indicator.active {
+  background: var(--orange);
+}
+
+.pause-popup-indicator.paused {
+  background: var(--grey);
+}
+
+.pause-popup-title {
+  font-size: var(--font-body);
+  font-weight: 700;
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.pause-popup-chevron {
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.pause-popup-options {
+  padding: 10px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pause-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 40px;
+}
+
+.pause-checkbox {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--transition-normal);
+}
+
+.pause-checkbox.checked.rush {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: white;
+}
+
+.pause-checkbox.checked.indefinite {
+  background: var(--grey);
+  border-color: var(--grey);
+  color: white;
+}
+
+.pause-option-text {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.pause-option-text.rush {
+  color: var(--orange);
+  font-weight: 600;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .floating-pause-wrapper {
+    bottom: calc(var(--bottom-nav-height) + var(--safe-area-bottom) + 12px);
+  }
+
+  .floating-pause-btn {
+    padding: 10px 16px;
+    font-size: 13px;
+    min-height: 44px;
+  }
+
+  .floating-pause-popup {
+    width: 260px;
+  }
+}

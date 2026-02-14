@@ -1,0 +1,115 @@
+.status-tabs-row {
+  display: flex;
+  gap: 8px;
+  padding: 14px 20px;
+  background: white;
+  border-bottom: 1px solid var(--border-light);
+  flex-shrink: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.status-tabs-row::-webkit-scrollbar {
+  display: none;
+}
+
+.status-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: var(--bg);
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all var(--transition-normal);
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  flex-shrink: 0;
+  min-height: 44px;
+}
+
+.status-tab:hover {
+  background: #EAEAEF;
+}
+
+.status-tab.active {
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 2px 8px rgba(112, 12, 191, 0.25);
+}
+
+.status-tab-indicator {
+  width: 4px;
+  height: 20px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.status-tab.active .status-tab-indicator {
+  opacity: 1;
+  background: white !important;
+}
+
+.status-tab-icon {
+  flex-shrink: 0;
+}
+
+.status-tab-label {
+  white-space: nowrap;
+}
+
+.status-tab-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  color: white;
+  min-width: 22px;
+  text-align: center;
+}
+
+.status-tab.active .status-tab-badge {
+  background: rgba(255, 255, 255, 0.3) !important;
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .status-tabs-row {
+    padding: 10px 16px;
+    gap: 6px;
+  }
+
+  .status-tab {
+    padding: 9px 14px;
+    font-size: 12px;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 768px) {
+  .status-tabs-row {
+    padding: 8px 12px;
+    gap: 4px;
+  }
+
+  .status-tab {
+    padding: 8px 12px;
+    font-size: 12px;
+    gap: 6px;
+    border-radius: var(--radius-sm);
+    min-height: 40px;
+  }
+
+  .status-tab-indicator {
+    width: 3px;
+    height: 16px;
+  }
+
+  .status-tab-icon {
+    display: none;
+  }
+}

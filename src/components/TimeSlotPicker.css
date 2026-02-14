@@ -1,0 +1,165 @@
+.timeslot-picker {
+  position: relative;
+}
+
+.timeslot-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  min-height: 40px;
+}
+
+.timeslot-trigger:hover {
+  border-color: var(--text-muted);
+}
+
+.timeslot-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 340px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  z-index: 200;
+  padding: 16px;
+  animation: dropdownFade 0.15s ease;
+}
+
+.timeslot-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.timeslot-back {
+  background: none;
+  border: none;
+  padding: 6px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  min-width: 32px;
+  min-height: 32px;
+}
+
+.timeslot-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.timeslot-title {
+  font-size: var(--font-body);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.timeslot-subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.timeslot-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 400px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.timeslot-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.timeslot-period-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.timeslot-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.timeslot-btn {
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-caption);
+  font-weight: 500;
+  color: var(--text-primary);
+  background: white;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  min-width: 52px;
+  min-height: 36px;
+  text-align: center;
+}
+
+.timeslot-btn:hover {
+  border-color: var(--orange);
+  background: #FFF8E1;
+}
+
+.timeslot-btn.selected {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: white;
+  font-weight: 600;
+}
+
+.timeslot-clear {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 8px;
+  background: none;
+  border: none;
+  font-size: var(--font-caption);
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+  min-height: 36px;
+}
+
+.timeslot-clear:hover {
+  opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+  .timeslot-panel {
+    width: 300px;
+    left: -40px;
+    padding: 12px;
+  }
+
+  .timeslot-trigger {
+    padding: 8px 10px;
+    font-size: 12px;
+    min-height: 38px;
+  }
+}

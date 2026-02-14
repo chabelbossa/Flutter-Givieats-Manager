@@ -1,0 +1,223 @@
+.cs-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 24px;
+  overflow-y: auto;
+  background: #f8f8fa;
+}
+
+.cs-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.cs-stat-card {
+  border-radius: 40px;
+  padding: 28px 24px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.cs-stat-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.cs-stat-label {
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.cs-stat-value {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.cs-stat-subtitle {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.cs-main-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.cs-section-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 16px;
+}
+
+.cs-cagnotte-card {
+  background: linear-gradient(135deg, #FFAF3B 0%, #FF9239 100%);
+  border-radius: 40px;
+  padding: 48px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  gap: 16px;
+}
+
+.cs-cagnotte-amount {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.cs-cagnotte-subtitle {
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: 0.92;
+  max-width: 380px;
+}
+
+.cs-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cs-info-card {
+  background: #fff;
+  border-radius: 40px;
+  padding: 28px 24px;
+  border: 1px solid #eee;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cs-info-text {
+  font-size: 15px;
+  color: #444;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.cs-info-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #700CBF;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.cs-info-link:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+.cs-btn-outline-orange {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border: 2px solid #FF9239;
+  border-radius: 90px;
+  background: #fff;
+  color: #FF9239;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+  width: fit-content;
+}
+
+.cs-btn-outline-orange:hover {
+  background: #fff8f0;
+  box-shadow: 0 4px 16px rgba(255, 146, 57, 0.2);
+}
+
+.cs-donations-section {
+  background: #fff;
+  border-radius: 40px;
+  padding: 28px 24px;
+  border: 1px solid #eee;
+}
+
+.cs-donations-section .cs-section-title {
+  margin-bottom: 20px;
+}
+
+.cs-donations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.cs-donation-row {
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 14px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.cs-donation-row:last-child {
+  border-bottom: none;
+}
+
+.cs-donation-name {
+  color: #700CBF;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.cs-donation-amount {
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.cs-donation-id {
+  font-weight: 700;
+  color: #333;
+}
+
+@media (max-width: 768px) {
+  .cs-page {
+    padding: 16px;
+    gap: 20px;
+  }
+
+  .cs-stats-row {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-main-content {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-cagnotte-amount {
+    font-size: 40px;
+  }
+
+  .cs-cagnotte-card {
+    padding: 32px 20px;
+  }
+}

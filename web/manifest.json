@@ -1,0 +1,11 @@
+{
+    "name": "Giveats Manager",
+    "short_name": "Giveats",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#700CBF",
+    "theme_color": "#700CBF",
+    "description": "Giveats Manager - Restaurant Order Management",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false
+}
